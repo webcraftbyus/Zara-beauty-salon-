@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ansa Beauty Salon</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#fff5f8;color:#333}
+header{background:linear-gradient(135deg,#d63384,#ff7eb6);color:#fff;text-align:center;padding:35px 15px}
+header h1{font-size:34px}
+header p{margin-top:8px;font-size:16px}
+.badge{display:inline-block;background:#fff;color:#d63384;font-weight:bold;padding:9px 18px;border-radius:30px;margin-top:15px}
+.slider{overflow:hidden;height:240px}
+.slides{display:flex;width:300%;animation:slide 12s infinite}
+.slides img{width:33.33%;height:240px;object-fit:cover}
+@keyframes slide{0%,30%{transform:translateX(0)}35%,65%{transform:translateX(-33.33%)}70%,100%{transform:translateX(-66.66%)}}
+.card{background:#fff;margin:18px;padding:22px;border-radius:18px;box-shadow:0 4px 18px rgba(0,0,0,.08);animation:up .8s ease}
+@keyframes up{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+h2{color:#c2186b;margin-bottom:18px}
+.row{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #eee;font-size:16px}
+.price{color:#c2186b;font-weight:bold;white-space:nowrap}
+select,input{width:100%;padding:15px;margin:9px 0;border:1px solid #ddd;border-radius:12px;font-size:16px;background:#f7f7f7}
+label{font-weight:bold;color:#555}
+button{width:100%;padding:16px;border:0;border-radius:12px;background:#25D366;color:#fff;font-size:18px;font-weight:bold;margin-top:12px}
+.call{display:block;text-align:center;background:#d63384;color:#fff;text-decoration:none;padding:15px;border-radius:12px;font-weight:bold;margin-top:12px}
+#total{background:#ffe4f0;color:#c2186b;font-weight:bold;text-align:center;padding:14px;border-radius:12px;margin-top:10px;font-size:18px}
+footer{text-align:center;padding:25px;color:#777}
+</style>
+</head>
+<body>
+
+<header>
+<h1>💄 Ansa Beauty Salon</h1>
+<p>Khubsurti ka Bharosemand Naam</p>
+<div class="badge">✅ 100% Best Service &amp; Bridal Makeup</div>
+</header>
+
+<div class="slider"><div class="slides">
+<img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=900">
+<img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=900">
+<img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=900">
+</div></div>
+
+<div class="card">
+<h2>🔥 Aaj ki Best Deals</h2>
+<div class="row"><span>Bridal Makeup</span><span class="price">Rs 15,000</span></div>
+<div class="row"><span>Party Makeup</span><span class="price">Rs 3,500</span></div>
+<div class="row"><span>Hair Cutting + Styling</span><span class="price">Rs 1,500</span></div>
+<div class="row"><span>Facial + Cleanup</span><span class="price">Rs 2,000</span></div>
+<div class="row"><span>Mehndi Full Hands</span><span class="price">Rs 2,500</span></div>
+</div>
+
+<div class="card">
+<h2>📝 Appointment Book Karain</h2>
+
+<label>Service Chunain</label>
+<select id="service" onchange="showPrice()">
+<option value="Bridal Makeup" data-price="15000">Bridal Makeup - Rs 15,000</option>
+<option value="Party Makeup" data-price="3500">Party Makeup - Rs 3,500</option>
+<option value="Hair Cutting + Styling" data-price="1500">Hair Cutting + Styling - Rs 1,500</option>
+<option value="Facial + Cleanup" data-price="2000">Facial + Cleanup - Rs 2,000</option>
+<option value="Mehndi Full Hands" data-price="2500">Mehndi Full Hands - Rs 2,500</option>
+</select>
+
+<div id="total">Price: Rs 15,000</div>
+
+<label>Apna Naam</label>
+<input id="name" placeholder="Apna Naam Likhen">
+
+<label>Mobile Number</label>
+<input id="mobile" placeholder="WhatsApp Number - 03xx-xxxxxxx">
+
+<label>Date Chunain</label>
+<input type="date" id="date">
+
+<label>Time Chunain</label>
+<select id="time">
+<option>11:00 AM</option><option>12:00 PM</option><option>1:00 PM</option>
+<option>2:00 PM</option><option>3:00 PM</option><option>4:00 PM</option>
+<option>5:00 PM</option><option>6:00 PM</option><option>7:00 PM</option>
+</select>
+
+<button onclick="book()">💬 WhatsApp Par Booking Bhejen</button>
+<a class="call" href="tel:+923019485263">📞 Call Karain: 0301-9485263</a>
+</div>
+
+<footer>Ansa Beauty Salon<br>0301-9485263</footer>
+
+<script>
+function showPrice(){
+ let s=document.getElementById('service');
+ let p=s.options[s.selectedIndex].dataset.price;
+ document.getElementById('total').innerText='Price: Rs '+Number(p).toLocaleString();
+}
+function book(){
+ let s=document.getElementById('service');
+ let price=s.options[s.selectedIndex].dataset.price;
+ let msg='Assalam o Alaikum Mam, mujhe appointment book karni hai.%0A'
+ +'Service: '+s.value+'%0APrice: Rs '+price+'%0A'
+ +'Naam: '+document.getElementById('name').value+'%0A'
+ +'Mobile: '+document.getElementById('mobile').value+'%0A'
+ +'Date: '+document.getElementById('date').value+'%0A'
+ +'Time: '+document.getElementById('time').value;
+ window.open('https://wa.me/923019485263?text='+msg);
+}
+</script>
+</body>
+</html>
